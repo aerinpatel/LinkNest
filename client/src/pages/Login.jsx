@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { HiMail, HiLockClosed, HiLink, HiArrowRight } from 'react-icons/hi';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
@@ -9,15 +9,17 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     try {
       await login(email, password);
-      toast.success('Welcome back!');
+      toast.success('Welcome back! 🪺');
+      navigate('/profile');
     } catch (error) {
-      toast.error(error.response?.data?.message || 'Login failed');
+      toast.error(error.response?.data?.message || 'Login failed — check your email & password');
     } finally {
       setLoading(false);
     }
@@ -32,7 +34,10 @@ export default function Login() {
       <div className="w-full max-w-md relative z-10 fade-in">
         {/* Logo */}
         <Link to="/" className="flex items-center justify-center gap-3 mb-10 group">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center shadow-md transition-transform group-hover:scale-105" style={{ background: 'linear-gradient(135deg, #d4822a, #e89e3a)' }}>
+          <div
+            className="w-10 h-10 rounded-xl flex items-center justify-center shadow-md transition-transform group-hover:scale-105"
+            style={{ background: 'linear-gradient(135deg, #d4822a, #e89e3a)' }}
+          >
             <HiLink className="w-5 h-5 text-white" />
           </div>
           <span className="text-2xl font-bold tracking-tight" style={{ fontFamily: 'Syne, sans-serif', color: '#1a1209' }}>
@@ -52,12 +57,15 @@ export default function Login() {
             <div>
               <label className="block text-sm font-semibold mb-2" style={{ color: '#3d2f1f' }}>Email</label>
               <div className="relative">
-                <HiMail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5" style={{ color: '#c9b08a', width: '18px', height: '18px' }} />
+                <HiMail
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2"
+                  style={{ color: '#c9b08a', width: '18px', height: '18px' }}
+                />
                 <input
                   id="login-email"
                   type="email"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={e => setEmail(e.target.value)}
                   required
                   placeholder="you@example.com"
                   className="input-field"
@@ -68,12 +76,15 @@ export default function Login() {
             <div>
               <label className="block text-sm font-semibold mb-2" style={{ color: '#3d2f1f' }}>Password</label>
               <div className="relative">
-                <HiLockClosed className="absolute left-3.5 top-1/2 -translate-y-1/2" style={{ color: '#c9b08a', width: '18px', height: '18px' }} />
+                <HiLockClosed
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2"
+                  style={{ color: '#c9b08a', width: '18px', height: '18px' }}
+                />
                 <input
                   id="login-password"
                   type="password"
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={e => setPassword(e.target.value)}
                   required
                   placeholder="••••••••"
                   className="input-field"
@@ -90,8 +101,11 @@ export default function Login() {
             >
               {loading ? (
                 <span className="flex items-center justify-center gap-2">
-                  <div className="w-4 h-4 border-2 rounded-full animate-spin" style={{ borderColor: 'rgba(255,255,255,0.3)', borderTopColor: 'white' }} />
-                  Signing in...
+                  <div
+                    className="w-4 h-4 border-2 rounded-full animate-spin"
+                    style={{ borderColor: 'rgba(255,255,255,0.3)', borderTopColor: 'white' }}
+                  />
+                  Signing in…
                 </span>
               ) : (
                 <>Sign In <HiArrowRight className="w-4 h-4" /></>
@@ -105,10 +119,14 @@ export default function Login() {
 
           <p className="text-center text-sm" style={{ color: '#7a6450' }}>
             Don't have an account?{' '}
-            <Link to="/register" className="font-bold transition-colors" style={{ color: '#d4822a' }}
-              onMouseEnter={e => e.target.style.color='#b8651e'}
-              onMouseLeave={e => e.target.style.color='#d4822a'}>
-              Create one
+            <Link
+              to="/register"
+              className="font-bold transition-colors"
+              style={{ color: '#d4822a' }}
+              onMouseEnter={e => e.target.style.color = '#b8651e'}
+              onMouseLeave={e => e.target.style.color = '#d4822a'}
+            >
+              Create one free
             </Link>
           </p>
         </div>

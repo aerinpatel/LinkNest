@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { HiUser, HiAtSymbol, HiMail, HiLockClosed, HiLink, HiArrowRight } from 'react-icons/hi';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
@@ -8,6 +8,7 @@ export default function Register() {
   const [form, setForm] = useState({ name: '', username: '', email: '', password: '' });
   const [loading, setLoading] = useState(false);
   const { register } = useAuth();
+  const navigate = useNavigate();
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -21,6 +22,7 @@ export default function Register() {
     try {
       await register(form.name, form.username, form.email, form.password);
       toast.success('Account created! Welcome to LinkNest 🪺');
+      navigate('/profile');
     } catch (error) {
       toast.error(error.response?.data?.message || 'Registration failed');
     } finally {
